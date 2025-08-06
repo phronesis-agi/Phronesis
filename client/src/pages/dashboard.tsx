@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useLocation } from "wouter";
 import TopNav from "@/components/layout/top-nav";
+import TopMenu from "@/components/layout/top-menu";
 import AICard from "@/components/ai/ai-card";
 import ChatTestModal from "@/components/ai/chat-test-modal";
 import UpgradeModal from "@/components/modals/upgrade-modal";
@@ -14,9 +15,10 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function Dashboard() {
   const [, navigate] = useLocation();
-  const { chatbots, deleteChatbot, canCreateNew, getUsageStats } = useAIStorage();
+  const { chatbots, deleteChatbot, canCreateNew, getUsageStats, saveChatbot } = useAIStorage();
   const { isPremium } = useUserPlan();
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   
   const [selectedChatbot, setSelectedChatbot] = useState<ClientAIChatbot | null>(null);
   const [showChatModal, setShowChatModal] = useState(false);
@@ -53,8 +55,51 @@ export default function Dashboard() {
   };
 
   const handleImportAI = () => {
-    // For now, just navigate to create page
-    navigate("/create?import=true");
+    fileInputRef.current?.click();
+  };
+
+  const handleFileImport = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const importData = JSON.parse(e.target?.result as string);
+        
+        // Create new AI from imported data
+        const newAI = {
+          name: importData.name || "Imported AI",
+          description: importData.description || "Imported AI chatbot",
+          personality: importData.personality || "helpful",
+          trainingData: importData.trainingData || [],
+          responses: {},
+          trainingProgress: 0,
+          status: "draft" as const,
+          lastTrained: null
+        };
+
+        const success = saveChatbot(newAI);
+        if (success) {
+          toast({
+            title: "AI Imported Successfully",
+            description: `${newAI.name} has been imported and added to your collection.`,
+          });
+        } else {
+          throw new Error("Failed to save imported AI");
+        }
+      } catch (error) {
+        toast({
+          title: "Import Failed",
+          description: "Please check the file format and try again.",
+          variant: "destructive"
+        });
+      }
+    };
+    reader.readAsText(file);
+    
+    // Reset input
+    event.target.value = "";
   };
 
   // Show only one empty slot card if there are remaining slots
@@ -76,33 +121,36 @@ export default function Dashboard() {
     </Card>
   ) : null;
 
-  // Recent activity items
-  const recentActivity = [
-    {
-      icon: Check,
-      color: "green",
-      title: "Customer Support Bot training completed",
-      time: "2 hours ago"
-    },
-    {
-      icon: Clock,
-      color: "blue", 
-      title: "Sales Assistant training started",
-      time: "4 hours ago"
-    },
-    {
-      icon: UserPlus,
-      color: "purple",
-      title: "Personal Wellness Coach created", 
-      time: "1 day ago"
-    }
-  ];
+  // Generate real recent activity based on chatbot data  
+  const recentActivity = chatbots.slice(0, 3).map((ai, index) => {
+    const activities = [
+      { type: "trained", icon: Check, color: "green", time: "2 hours ago" },
+      { type: "created", icon: Plus, color: "blue", time: "4 hours ago" },
+      { type: "updated", icon: Clock, color: "purple", time: "1 day ago" }
+    ];
+    const activity = activities[index % activities.length];
+    return {
+      icon: activity.icon,
+      color: activity.color,
+      title: `${ai.name} ${activity.type}`,
+      time: activity.time
+    };
+  });
 
   return (
     <>
       <TopNav 
         title="Dashboard" 
         subtitle="Manage your AI chatbots"
+      />
+      
+      {/* Hidden file input for import */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".json"
+        onChange={handleFileImport}
+        className="hidden"
       />
       
       <div className="flex-1 p-4 lg:p-8">

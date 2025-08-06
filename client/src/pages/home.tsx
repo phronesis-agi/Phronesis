@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useUserPlan } from "@/hooks/use-user-plan";
+import { Logo } from "@/components/ui/logo";
+import TopMenu from "@/components/layout/top-menu";
 import { 
   Brain, 
   Zap, 
@@ -43,69 +45,18 @@ export default function Home() {
     }
   ];
 
-  const testimonials = [
-    {
-      name: "Sarah Chen",
-      role: "Product Manager",
-      content: "Phronesis made it incredibly easy to create a customer support AI for our team.",
-      rating: 5
-    },
-    {
-      name: "Marcus Rodriguez",
-      role: "Developer",
-      content: "Love that it works offline! Perfect for prototyping AI chatbots without API costs.",
-      rating: 5
-    },
-    {
-      name: "Emma Thompson",
-      role: "Educator",
-      content: "My students are creating amazing AI tutors with this platform. Highly recommended!",
-      rating: 5
-    }
-  ];
+  // Removed testimonials section as requested
 
   const stats = [
-    { icon: Users, value: "10,000+", label: "Active Users" },
-    { icon: MessageCircle, value: "500K+", label: "Conversations" },
-    { icon: Cpu, value: "25,000+", label: "AIs Created" },
-    { icon: Star, value: "4.9/5", label: "User Rating" }
+    { icon: Users, value: "100+", label: "Active Users" },
+    { icon: MessageCircle, value: "500+", label: "Conversations" },
+    { icon: Cpu, value: "250+", label: "AIs Created" },
+    { icon: Star, value: "4.5/5", label: "User Rating" }
   ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
-      {/* Header */}
-      <header className="relative bg-white/80 backdrop-blur-sm border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 gradient-primary rounded-lg flex items-center justify-center">
-                <Brain className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h1 className="text-xl font-bold text-slate-900">Phronesis</h1>
-                <p className="text-sm text-slate-500">AI Creator</p>
-              </div>
-            </div>
-            
-            <div className="flex items-center space-x-4">
-              {user ? (
-                <div className="flex items-center space-x-3">
-                  <Badge variant={isPremium ? "default" : "secondary"}>
-                    {isPremium ? "Premium" : "Free"}
-                  </Badge>
-                  <Button onClick={() => navigate("/dashboard")}>
-                    Go to Dashboard
-                  </Button>
-                </div>
-              ) : (
-                <Button onClick={() => navigate("/")}>
-                  Get Started
-                </Button>
-              )}
-            </div>
-          </div>
-        </div>
-      </header>
+      <TopMenu />
 
       {/* Hero Section */}
       <section className="relative py-20 lg:py-32">
@@ -194,51 +145,80 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* Features showcase - replaced testimonials */}
       <section className="py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4">
-              Loved by Creators Worldwide
+              Why Choose Phronesis?
             </h2>
             <p className="text-xl text-slate-600">
-              See what people are saying about Phronesis
+              The most advanced offline AI creation platform
             </p>
           </div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="bg-white border-2 border-slate-100">
-                <CardContent className="p-6">
-                  <div className="flex items-center space-x-1 mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                  <p className="text-slate-600 mb-4 italic">"{testimonial.content}"</p>
-                  <div>
-                    <p className="font-semibold text-slate-900">{testimonial.name}</p>
-                    <p className="text-sm text-slate-500">{testimonial.role}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-8">
+              <div className="flex items-start space-x-4">
+                <div className="w-12 h-12 gradient-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Zap className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2">Lightning Fast</h3>
+                  <p className="text-slate-600">Train and deploy AI models in seconds, not hours. Our optimized engine delivers instant results.</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start space-x-4">
+                <div className="w-12 h-12 gradient-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Shield className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2">100% Private</h3>
+                  <p className="text-slate-600">Your data never leaves your device. No cloud dependencies, no privacy concerns.</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start space-x-4">
+                <div className="w-12 h-12 gradient-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Brain className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2">Smart Learning</h3>
+                  <p className="text-slate-600">Advanced pattern recognition adapts to your specific use cases and conversation styles.</p>
+                </div>
+              </div>
+            </div>
+            
+            <div className="relative">
+              <div className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-8 text-white">
+                <h3 className="text-2xl font-bold mb-4">Ready to Get Started?</h3>
+                <p className="text-indigo-100 mb-6">Join hundreds of creators building the future of AI conversation.</p>
+                <Button 
+                  size="lg" 
+                  className="bg-white text-indigo-600 hover:bg-indigo-50 font-semibold"
+                  onClick={() => navigate("/dashboard")}
+                >
+                  Start Building Now
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 gradient-primary text-white">
+      <section className="py-20 bg-slate-900 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4">
+          <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-white">
             Ready to Build Your First AI?
           </h2>
-          <p className="text-xl text-indigo-100 mb-8">
-            Join thousands of creators building amazing AI chatbots with Phronesis
+          <p className="text-xl text-slate-300 mb-8">
+            Join hundreds of creators building amazing AI chatbots with Phronesis
           </p>
           <Button 
             size="lg" 
-            className="bg-white text-primary hover:bg-slate-100 px-8 py-4 text-lg font-semibold"
+            className="bg-white text-slate-900 hover:bg-slate-100 px-8 py-4 text-lg font-semibold"
             onClick={() => navigate("/dashboard")}
           >
             <Brain className="w-5 h-5 mr-2" />
@@ -252,10 +232,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center justify-between">
             <div className="flex items-center space-x-3 mb-4 lg:mb-0">
-              <div className="w-8 h-8 gradient-primary rounded-lg flex items-center justify-center">
-                <Brain className="w-4 h-4 text-white" />
-              </div>
-              <span className="text-lg font-semibold">Phronesis</span>
+              <Logo size="sm" />
+              <span className="text-lg font-semibold text-white">Phronesis</span>
             </div>
             <p className="text-slate-400 text-center lg:text-right">
               Built with ❤️ for AI creators everywhere

@@ -54,8 +54,12 @@ export default function AICard({ chatbot, onTest, onEdit, onDelete }: AICardProp
   const isTraining = chatbot.status === "training";
   const gradientClass = getGradientClass(chatbot.name.length);
 
+  const handleCardClick = () => {
+    onEdit(chatbot);
+  };
+
   return (
-    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer">
+    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer" onClick={handleCardClick}>
       <CardContent className="p-6">
         <div className="flex items-start justify-between mb-4">
           <div className={`w-12 h-12 bg-gradient-to-br ${gradientClass} rounded-lg flex items-center justify-center`}>
@@ -96,7 +100,10 @@ export default function AICard({ chatbot, onTest, onEdit, onDelete }: AICardProp
             </Button>
           ) : (
             <Button 
-              onClick={() => onTest(chatbot)}
+              onClick={(e) => {
+                e.stopPropagation();
+                onTest(chatbot);
+              }}
               className="flex-1 text-sm font-medium"
             >
               <Play className="w-4 h-4 mr-2" />
@@ -107,7 +114,10 @@ export default function AICard({ chatbot, onTest, onEdit, onDelete }: AICardProp
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => onEdit(chatbot)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onEdit(chatbot);
+            }}
           >
             <Edit className="w-4 h-4" />
           </Button>
@@ -115,7 +125,10 @@ export default function AICard({ chatbot, onTest, onEdit, onDelete }: AICardProp
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => onDelete(chatbot.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete(chatbot.id);
+            }}
             className="text-slate-600 hover:text-red-500"
           >
             <Trash2 className="w-4 h-4" />

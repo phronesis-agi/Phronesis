@@ -29,10 +29,27 @@ function AppLayout() {
 
   return (
     <Switch>
-      <Route path="/" exact>
+      <Route path="/">
         <Home />
       </Route>
-      <Route path="/dashboard" component={Dashboard} />
+      <Route path="/dashboard">
+        <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50">
+          {!isMobile && <Sidebar />}
+          <main className="flex-1 flex flex-col min-h-screen">
+            <Dashboard />
+          </main>
+          {isMobile && <MobileNav />}
+        </div>
+      </Route>
+      <Route path="/analytics">
+        <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50">
+          {!isMobile && <Sidebar />}
+          <main className="flex-1 flex flex-col min-h-screen">
+            <Analytics />
+          </main>
+          {isMobile && <MobileNav />}
+        </div>
+      </Route>
       <Route>
         <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50">
           {!isMobile && <Sidebar />}
