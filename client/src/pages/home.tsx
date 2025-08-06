@@ -236,7 +236,7 @@ export default function Home() {
               <span className="text-lg font-semibold text-white">Phronesis</span>
             </div>
             <p className="text-slate-400 text-center lg:text-right">
-              Built with ❤️ for AI creators everywhere
+              Built with sweat for AI creators everywhere
             </p>
           </div>
         </div>

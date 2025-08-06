@@ -31,7 +31,6 @@ export default function Sidebar() {
             </div>
           </div>
         </div>
-        
         <nav className="flex-1 p-4 space-y-2">
           {navItems.map((item) => {
             const isActive = location === item.path;

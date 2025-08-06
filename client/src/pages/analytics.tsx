@@ -124,20 +124,21 @@ export default function Analytics() {
 
           {/* Key Metrics */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="gradient-primary text-white">
+            <Card>
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-indigo-100 text-sm">Total Conversations</p>
-                    <p className="text-3xl font-bold">{analytics.totalChats.toLocaleString()}</p>
-                    <p className="text-indigo-200 text-sm mt-1">
+                    <p className="text-slate-600 text-sm">Total Conversations</p>
+                    <p className="text-3xl font-bold text-slate-900">{analytics.totalChats.toLocaleString()}</p>
+                    <p className="text-slate-400 text-sm mt-1">
                       +{Math.floor(analytics.totalChats * 0.15)} this week
                     </p>
                   </div>
-                  <MessageCircle className="w-8 h-8 text-indigo-200" />
+                  <MessageCircle className="w-8 h-8 text-slate-400" />
                 </div>
               </CardContent>
             </Card>
+
             
             <Card>
               <CardContent className="p-6">
