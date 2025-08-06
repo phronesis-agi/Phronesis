@@ -14,20 +14,11 @@ export default function UpgradeModal({ open, onOpenChange }: UpgradeModalProps) 
   const { toast } = useToast();
 
   const handleUpgrade = () => {
-    const success = upgradeToPremium();
-    if (success) {
-      toast({
-        title: "Welcome to Premium!",
-        description: "You can now create up to 25 AI chatbots.",
-      });
-      onOpenChange(false);
-    } else {
-      toast({
-        title: "Upgrade Failed",
-        description: "Please try again later.",
-        variant: "destructive",
-      });
-    }
+    toast({
+      title: "Coming Soon!",
+      description: "Premium features will be available in the next update.",
+    });
+    onOpenChange(false);
   };
 
   const features = [
@@ -71,7 +62,7 @@ export default function UpgradeModal({ open, onOpenChange }: UpgradeModalProps) 
             className="flex-1 gradient-primary text-white"
             onClick={handleUpgrade}
           >
-            Upgrade Now
+            Coming Soon
           </Button>
         </div>
       </DialogContent>

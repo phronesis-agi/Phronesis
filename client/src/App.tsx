@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import Home from "@/pages/home";
 import Dashboard from "@/pages/dashboard";
 import CreateAI from "@/pages/create-ai";
 import TrainingHub from "@/pages/training-hub";
@@ -15,7 +16,6 @@ import { useIsMobile } from "@/hooks/use-mobile";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Dashboard} />
       <Route path="/create" component={CreateAI} />
       <Route path="/training" component={TrainingHub} />
       <Route path="/analytics" component={Analytics} />
@@ -28,13 +28,21 @@ function AppLayout() {
   const isMobile = useIsMobile();
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50">
-      {!isMobile && <Sidebar />}
-      <main className="flex-1 flex flex-col min-h-screen">
-        <Router />
-      </main>
-      {isMobile && <MobileNav />}
-    </div>
+    <Switch>
+      <Route path="/" exact>
+        <Home />
+      </Route>
+      <Route path="/dashboard" component={Dashboard} />
+      <Route>
+        <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50">
+          {!isMobile && <Sidebar />}
+          <main className="flex-1 flex flex-col min-h-screen">
+            <Router />
+          </main>
+          {isMobile && <MobileNav />}
+        </div>
+      </Route>
+    </Switch>
   );
 }
 

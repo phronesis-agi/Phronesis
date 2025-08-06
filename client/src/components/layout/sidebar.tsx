@@ -11,7 +11,7 @@ export default function Sidebar() {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   const navItems = [
-    { path: "/", icon: LayoutDashboard, label: "Dashboard" },
+    { path: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
     { path: "/create", icon: Plus, label: "Create AI" },
     { path: "/training", icon: GraduationCap, label: "Training Hub" },
     { path: "/analytics", icon: BarChart3, label: "Analytics" },
@@ -39,14 +39,14 @@ export default function Sidebar() {
             
             return (
               <Link key={item.path} href={item.path}>
-                <a className={`flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-colors ${
+                <div className={`flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-colors cursor-pointer ${
                   isActive 
                     ? "bg-primary text-white" 
                     : "text-slate-600 hover:bg-slate-100"
                 }`}>
                   <Icon className="w-5 h-5" />
                   <span>{item.label}</span>
-                </a>
+                </div>
               </Link>
             );
           })}

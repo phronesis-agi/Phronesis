@@ -57,23 +57,24 @@ export default function Dashboard() {
     navigate("/create?import=true");
   };
 
-  // Generate empty slot cards
-  const emptySlots = Array.from({ length: remainingSlots }, (_, index) => (
-    <Card key={`empty-${index}`} className="border-2 border-dashed border-slate-300 bg-slate-50">
+  // Show only one empty slot card if there are remaining slots
+  const showEmptySlot = remainingSlots > 0 && chatbots.length > 0;
+  const emptySlotCard = showEmptySlot ? (
+    <Card key="empty-slot" className="border-2 border-dashed border-slate-300 bg-slate-50 hover:border-primary/50 hover:bg-slate-100 transition-all duration-200">
       <CardContent className="p-6 flex flex-col items-center justify-center text-center min-h-[280px]">
         <div className="w-12 h-12 bg-slate-200 rounded-lg flex items-center justify-center mb-4">
           <Plus className="w-6 h-6 text-slate-400" />
         </div>
         <h4 className="text-lg font-medium text-slate-600 mb-2">Create Another AI</h4>
         <p className="text-slate-500 text-sm mb-4">
-          You have {remainingSlots - index} slot{remainingSlots - index !== 1 ? 's' : ''} remaining
+          You have {remainingSlots} slot{remainingSlots !== 1 ? 's' : ''} remaining
         </p>
         <Button onClick={handleCreateNew} className="text-sm font-medium">
           Get Started
         </Button>
       </CardContent>
     </Card>
-  ));
+  ) : null;
 
   // Recent activity items
   const recentActivity = [
@@ -110,14 +111,14 @@ export default function Dashboard() {
           <div className="flex flex-col sm:flex-row gap-4">
             <Button 
               onClick={handleCreateNew}
-              className="flex-1 gradient-primary text-white rounded-xl p-6 h-auto hover:shadow-lg transition-all duration-200"
+              className="flex-1 bg-slate-900 hover:bg-slate-800 text-white rounded-xl p-6 h-auto hover:shadow-lg transition-all duration-200"
             >
               <div className="flex items-center justify-between w-full">
                 <div className="text-left">
-                  <h3 className="text-lg font-semibold mb-1">Create New AI</h3>
-                  <p className="text-indigo-100 text-sm">Build your next chatbot</p>
+                  <h3 className="text-lg font-semibold mb-1 text-white">Create New AI</h3>
+                  <p className="text-slate-200 text-sm">Build your next creation</p>
                 </div>
-                <Plus className="w-6 h-6" />
+                <Plus className="w-6 h-6 text-white" />
               </div>
             </Button>
             
@@ -163,7 +164,7 @@ export default function Dashboard() {
                 onDelete={handleDeleteAI}
               />
             ))}
-            {emptySlots}
+            {emptySlotCard}
           </div>
         </div>
 
